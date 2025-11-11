@@ -1,0 +1,902 @@
+[
+  {
+    "paper_pdf": "2005.08100.pdf",
+    "images": [
+      {
+        "path": "conform_block_p1.png",
+        "caption": "Illustration of the Conformer block architecture. The block consists of two feed-forward modules with half-step residual connections (\\( \\frac{1}{2} \\times \\)) sandwiching a multi-head self-attention block and a convolution block. This structure enables the model to effectively capture both global and local dependencies in the input sequence."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.08100.pdf",
+    "images": [
+      {
+        "path": "conformer_new_p1.png",
+        "caption": "The Conformer encoder architecture is depicted, consisting of an initial SpecAug module for data augmentation, followed by a convolution subsampling layer that reduces the input sequence length to a 40 ms rate. This is followed by a linear layer and dropout before feeding into a stack of \\(N\\) Conformer blocks. Each Conformer block comprises two macaron-like feed-forward modules with half-step residual connections, sandwiching a multi-head self-attention module and a convolution module. The block concludes with a layer normalization step. This architecture efficiently combines local and global dependencies for speech recognition tasks."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.08100.pdf",
+    "images": [
+      {
+        "path": "conv_block_p1.png",
+        "caption": "The convolution module in the Conformer architecture begins with a Layernorm, followed by a pointwise convolution with an expansion factor of 2 and a Gated Linear Unit (GLU) activation. This is succeeded by a 1D depthwise convolution, BatchNorm, and a Swish activation layer. The module concludes with another pointwise convolution and a dropout layer, with a residual connection adding the input to the output of the module. This design facilitates efficient local feature extraction and regularization."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.08100.pdf",
+    "images": [
+      {
+        "path": "ffn_p1.png",
+        "caption": "Feed forward module architecture. The module begins with a layer normalization step, followed by a linear layer with an expansion factor of 4. A Swish activation function is applied, followed by a dropout layer. The output is then projected back to the model dimension using a second linear layer, followed by another dropout layer. A pre-norm residual connection is added to the input, completing the module."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.08100.pdf",
+    "images": [
+      {
+        "path": "input_p1.png",
+        "caption": "The Conformer encoder architecture processes input audio features through several stages. Initially, SpecAugment is applied for data augmentation, followed by two convolutional subsampling layers with kernel size \\(3 \\times 3\\), stride \\(2 \\times 2\\), and 512 output channels, reducing the frame rate to 40 ms. A linear layer and input positional embedding are then applied, followed by dropout. The sequence is passed through \\(N\\) Conformer blocks, which model both local and global dependencies, maintaining the 40 ms frame rate throughout."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.08100.pdf",
+    "images": [
+      {
+        "path": "mhsa_p1.png",
+        "caption": "Illustration of the multi-headed self-attention (MHSA) module with relative positional embedding. The module employs a pre-norm residual unit, where the input first undergoes layer normalization, followed by the MHSA mechanism with relative positional encoding, and then dropout is applied. The output is added back to the input through a residual connection to enhance training stability and model robustness."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.08100.pdf",
+    "images": [
+      {
+        "path": "model_diagram_p2.png",
+        "caption": "The diagram illustrates the architecture of the Conformer encoder model. The input is processed through SpecAug for data augmentation, followed by two convolutional subsampling layers with kernel size \\(3 \\times 3\\), stride \\(2 \\times 2\\), and 512 channels, reducing the frame rate to 40 ms. A linear layer and input positional embedding are applied before passing the data through \\(N\\) Conformer blocks. Each Conformer block consists of two feed-forward networks with half-step residual connections, sandwiching a multi-head self-attention block and a convolution block, followed by residual connections."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2010.11929.pdf",
+    "images": [
+      {
+        "path": "model_scheme_p1.png",
+        "caption": "Overview of the Vision Transformer (ViT) architecture. An input image is divided into fixed-size patches, which are flattened and linearly projected into embeddings. Position embeddings are added to these patch embeddings, along with an additional learnable \\([class]\\) embedding. The resulting sequence is processed by a Transformer encoder consisting of \\(L\\) layers, each comprising multi-head self-attention, normalization, and an MLP. The final output is passed through an MLP head to produce class predictions."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2103.14030.pdf",
+    "images": [
+      {
+        "path": "HiT-arch-v2_p1.png",
+        "caption": "(a) The architecture of the Swin Transformer, which processes an input image of size \\(H \\times W \\times 3\\) through a hierarchical structure. The image is first divided into non-overlapping patches via a patch partition module, followed by a linear embedding layer that projects each patch into a feature vector of dimension 48. The hierarchical structure consists of four stages, each containing multiple Swin Transformer blocks. At each stage, the resolution of the feature map is progressively reduced by a patch merging module, while the channel dimension increases from \\(C\\) to \\(2C\\), \\(4C\\), and \\(8C\\). The number of Swin Transformer blocks in each stage is denoted as \\(\\times 2\\), \\(\\times 2\\), \\(\\times 6\\), and \\(\\times 2\\), respectively. (b) Detailed structure of two successive Swin Transformer blocks. Each block consists of a window-based multi-head self-attention (W-MSA) module or shifted window-based multi-head self-attention (SW-MSA) module, followed by a multilayer perceptron (MLP). Layer normalization (LN) is applied before each module, and residual connections are used to enhance feature propagation. The shifted window mechanism in the second block enables cross-window connections, improving the model's ability to capture long-range dependencies. \\(z^l\\) and \\(z^{l+1}\\) represent the input and output features of the blocks, respectively."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.12872.pdf",
+    "images": [
+      {
+        "path": "DETR_fig1_seagulls_p1.png",
+        "caption": "Illustration of the DETR pipeline for object detection. The input image is processed by a CNN backbone to extract a set of image features, which are passed to a transformer encoder-decoder. The decoder outputs a fixed set of box predictions, including predictions for \"no object\" (\\( \\varnothing \\)). During training, bipartite matching assigns each prediction to a ground truth box or \\( \\varnothing \\), enforcing unique assignments and minimizing the matching loss."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2005.12872.pdf",
+    "images": [
+      {
+        "path": "DETR_detail_seagulls_p1.png",
+        "caption": "Overview of the DETR architecture. The model uses a CNN backbone to extract a set of image features, which are combined with positional encodings and passed to a transformer encoder. The transformer decoder processes learned object queries and outputs predictions through feed-forward networks (FFNs) for class labels and bounding boxes or indicates no object. The right side illustrates predictions on an example image, where bounding boxes and class labels are generated for detected objects."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2010.04159.pdf",
+    "images": [
+      {
+        "path": "deform_attn_p1.png",
+        "caption": "Visualization of the deformable attention module in Deformable DETR. The module processes an input feature map \\(x\\) and a query feature \\(z_q\\) associated with a reference point \\(\\mathbf{p}_q = (p_{qx}, p_{qy})\\). Sampling offsets \\(\\{\\Delta \\mathbf{p}_{mqk}\\}\\) and attention weights \\(\\{A_{mqk}\\}\\) are predicted for each attention head, guiding the selection of key sampling points. Values \\(\\{W_m x\\}\\) from the input feature map are aggregated using the attention weights, producing aggregated sampled values for each head. These are combined and passed through a linear layer to generate the output."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1706.03762.pdf",
+    "images": [
+      {
+        "path": "ModalNet-19.png",
+        "caption": "Diagram of the Scaled Dot-Product Attention mechanism. The input consists of queries (\\(Q\\)), keys (\\(K\\)), and values (\\(V\\)). The process involves computing the dot product of \\(Q\\) and \\(K\\), scaling by \\(\\sqrt{d_k}\\), optionally applying a mask, and then passing the result through a softmax function to generate attention weights. These weights are used to compute a weighted sum of \\(V\\), producing the output. The operations are visualized sequentially from bottom to top."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1706.03762.pdf",
+    "images": [
+      {
+        "path": "ModalNet-20.png",
+        "caption": "Diagram of the multi-head attention mechanism, which consists of multiple parallel scaled dot-product attention layers. Each attention head processes input independently through linear projections of queries, keys, and values, followed by scaled dot-product attention. The outputs of all heads are concatenated and passed through a final linear layer. This structure allows the model to attend to information from different representation subspaces simultaneously."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1706.03762.pdf",
+    "images": [
+      {
+        "path": "ModalNet-21.png",
+        "caption": "The Transformer model architecture consists of an encoder (left) and a decoder (right), both utilizing stacked layers of multi-head attention and position-wise feed-forward networks. Each layer includes residual connections followed by layer normalization (\\(\\text{Add \\& Norm}\\)). The encoder employs multi-head attention, while the decoder incorporates both masked multi-head attention to preserve the auto-regressive property and standard multi-head attention. Input and output embeddings are added to positional encodings before being processed through the respective stacks. The decoder outputs are passed through a linear layer and a softmax function to generate predictions."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1706.03762.pdf",
+    "images": [
+      {
+        "path": "ModalNet-23.png",
+        "caption": "Diagram of a position-wise feed-forward network used in the Transformer architecture. The network consists of two linear transformations with a ReLU activation function applied in between. These operations are applied independently to each position, enabling efficient computation and contributing to the model's ability to process sequences."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1706.03762.pdf",
+    "images": [
+      {
+        "path": "ModalNet-32.png",
+        "caption": "Diagram of the multi-head attention mechanism, which consists of multiple scaled dot-product attention layers operating in parallel. The input is first linearly projected into separate subspaces, split into multiple heads, and processed independently through scaled dot-product attention. The outputs of all heads are then concatenated and linearly transformed to produce the final output. This design allows the model to attend to information from different representation subspaces simultaneously."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2107.06278.pdf",
+    "images": [
+      {
+        "path": "ablation_figure_v3_p1.png",
+        "caption": "Comparison of two semantic segmentation architectures. (a) The PerPixelBaseline model processes an input image using a backbone network to extract features, followed by a pixel decoder that generates per-pixel embeddings. These embeddings are directly classified into \\( K \\) classes, producing an output tensor of size \\( K \\times H \\times W \\), where \\( H \\) and \\( W \\) are the spatial dimensions of the image. A per-pixel classification loss is applied to supervise the output. (b) The PerPixelBaseline+ model extends the baseline by incorporating a transformer decoder. The transformer decoder attends to the image features and outputs \\( C \\times H \\times W \\) embeddings, which are combined with the pixel decoder output via element-wise multiplication (\\( \\otimes \\)). The resulting embeddings are classified into \\( K \\) classes, producing an output tensor of size \\( K \\times H \\times W \\). A per-pixel classification loss is similarly applied to the final output. The addition of the transformer decoder enhances the model's ability to capture global context."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1910.10683.pdf",
+    "images": [
+      {
+        "path": "objectives_flow_p1.png",
+        "caption": "Illustration of the pre-training setup for the T5 model, showing the progression from high-level approaches (language modeling, BERT-style, and deshuffling) to specific corruption strategies (masking, replacing spans, and dropping). These strategies are further parameterized by corruption rates (10%, 15%, 25%, and 50%) and corrupted span lengths (2, 3, 5, and 10 tokens). This framework enables systematic exploration of pre-training objectives for text-to-text transfer learning."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2112.01527.pdf",
+    "images": [
+      {
+        "path": "maskformerv2_arch_p1.png",
+        "caption": "Overview of the Mask2Former architecture. The left panel illustrates the meta-architecture, comprising a backbone for feature extraction, a pixel decoder for generating high-resolution embeddings, and a Transformer decoder with \\(L\\) layers. The Transformer decoder predicts binary masks and class labels by processing query features and image features. The right panel details the Transformer decoder layer, highlighting the integration of masked attention, which restricts cross-attention to the foreground regions of predicted masks, alongside self-attention and feed-forward network (FFN) components. This design improves segmentation performance and training efficiency."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2105.15203.pdf",
+    "images": [
+      {
+        "path": "pipeline_p2.png",
+        "caption": "The architecture of SegFormer consists of a hierarchical Transformer encoder and a lightweight All-MLP decoder. The encoder processes input features through four Transformer blocks, each producing outputs of progressively lower resolution and higher channel dimensions (\\(C_1, C_2, C_3, C_4\\)). Each block includes overlap patch merging, efficient self-attention, and a mix-FFN module. The decoder fuses multi-scale features from all encoder stages using MLP layers, upsampling the fused features to predict the final semantic segmentation mask with dimensions \\(\\frac{H}{4} \\times \\frac{W}{4} \\times N_{\\text{cls}}\\)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2201.12086.pdf",
+    "images": [
+      {
+        "path": "MED_p1.png",
+        "caption": "The architecture of BLIP's multimodal mixture of encoder-decoder (MED) is shown, illustrating its three functionalities: unimodal encoder, image-grounded text encoder, and image-grounded text decoder. The unimodal encoder aligns vision and language representations using image-text contrastive (ITC) loss. The image-grounded text encoder incorporates cross-attention layers to model vision-language interactions and is trained with image-text matching (ITM) loss. The image-grounded text decoder replaces bidirectional self-attention with causal self-attention layers and is trained with a language modeling (LM) loss to generate captions, such as \"a little girl holding a kitten next to a blue fence."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2201.12086.pdf",
+    "images": [
+      {
+        "path": "NLVR_p1.png",
+        "caption": "Illustration of the NLVR\\(^2\\) task within the BLIP framework. Two images, denoted as Image #1 and Image #2, are processed independently through the image encoder to extract visual features. These features are then integrated with the textual input, represented as \\(\"[\\text{Encode}] + \\text{Text}\"\\), using cross-attention mechanisms. The cross-attention layers, repeated \\(N\\) times, facilitate interaction between the visual and textual modalities. The outputs from the cross-attention layers are combined using a merge layer to produce a joint representation of the image-text pair. Finally, the model predicts a binary label (true/false) to determine whether the textual description aligns with the pair of images. This architecture highlights the multimodal reasoning capability of BLIP for tasks requiring fine-grained alignment across multiple images and text."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2201.12086.pdf",
+    "images": [
+      {
+        "path": "VQA_p1.png",
+        "caption": "(a) Visual Question Answering (VQA) pipeline using the BLIP framework. The image is first processed by the Image Encoder to extract visual features. These features are then combined with the question input, denoted as \\(\"[\\text{Encode}] + Q\\), and passed through the Question Encoder to generate a multimodal representation. Finally, the Answer Decoder, initialized with the \\(\"[\\text{Decode}]\\) token, generates the answer based on the multimodal representation. This architecture leverages the multimodal mixture of encoder-decoder (MED) design for effective vision-language interaction and answer generation."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2201.12086.pdf",
+    "images": [
+      {
+        "path": "Visdial_p1.png",
+        "caption": "The diagram illustrates the architecture for the VisDial task within the BLIP framework. It consists of three main components: the Image Encoder, Caption Encoder, and Dialog Encoder. The Image Encoder processes the input image, while the Caption Encoder takes a text input formatted as \\(\"[\\text{Encode}] + C\\)\" or \\(\"[\\text{Encode}] + \\text{QA} + \\text{Dialog History}\\)\", where \\(C\\) represents a caption, and \\(\\text{QA}\\) and \\(\\text{Dialog History}\\) represent question-answer pairs and prior dialog context, respectively. The outputs from the Image Encoder and Caption Encoder are then passed to the Dialog Encoder, which integrates the visual and textual information to predict a binary true/false output, indicating whether the dialog context aligns with the image and caption. This architecture enables the model to handle multimodal dialog reasoning by leveraging both image and text inputs."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2107.07651.pdf",
+    "images": [
+      {
+        "path": "framework_p1.png",
+        "caption": "Overview of the ALBEF model architecture. The framework consists of an image encoder (a 12-layer visual transformer), a text encoder (a 6-layer transformer), and a multimodal encoder (a 6-layer transformer with self-attention, cross-attention, and feed-forward layers). Image-text contrastive loss aligns unimodal representations using hard negatives, while image-text matching (ITM) and masked language modeling (MLM) refine multimodal representations. A momentum model facilitates momentum distillation for pseudo-target generation, with updates indicated by blue arrows and distillation by orange arrows. The [CLS] embedding is used for global representation."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2107.07651.pdf",
+    "images": [
+      {
+        "path": "vqa_nlvr_p1.png",
+        "caption": "The figure illustrates the architecture of ALBEF for two tasks: (a) Visual Question Answering (VQA) and (b) Natural Language for Visual Reasoning (NLVR\\(^2\\)). In (a), the VQA model processes an input image and question using an Image Encoder and a Text Encoder, respectively. The outputs are fused in a Multimodal Encoder via cross-attention, and the resulting multimodal embeddings are passed to an Answer Decoder. The Answer Decoder, initialized with a [CLS] token, generates the answer in an auto-regressive manner. In (b), the NLVR\\(^2\\) model processes two input images using separate but parameter-shared Image Encoders. The embeddings from the two images and the text are fused in a Multimodal Encoder, which consists of six layers of replicated Multimodal Blocks. Each Multimodal Block contains two consecutive transformer blocks, where the cross-attention layers share parameters. The final multimodal representation is passed through an MLP to predict whether the text describes the image pair. Yellow arrows indicate cross-attention inputs, green arrows denote shared parameters, and orange arrows represent shared cross-attention layers."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2102.03334.pdf",
+    "images": [
+      {
+        "path": "even_disentangled_p1.png",
+        "caption": "Diagram illustrating the architecture of a vision-and-language model with separate textual and visual embedders. Textual inputs are processed through a textual embedder, and visual inputs are processed through a visual embedder. The outputs from both embedders are combined via a modality interaction module to enable cross-modal understanding."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2102.03334.pdf",
+    "images": [
+      {
+        "path": "even_entangled_p1.png",
+        "caption": "Diagram of a vision-and-language model architecture where textual and visual inputs are processed separately through a textual embedder and a visual embedder, respectively. The outputs of these embedders are then combined in a modality interaction module, which integrates features from both modalities. This structure represents a common approach in vision-and-language models."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2102.03334.pdf",
+    "images": [
+      {
+        "path": "uneven_disentangled_p1.png",
+        "caption": "Diagram illustrating the architecture of a vision-and-language model with separate visual and textual embedders feeding into a modality interaction module. The visual embedder processes image inputs, while the textual embedder processes text inputs. Both embeddings are combined in the modality interaction layer to enable cross-modal understanding."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2102.03334.pdf",
+    "images": [
+      {
+        "path": "uneven_entangled_p1.png",
+        "caption": "Diagram illustrating the architecture of a vision-and-language model with separate visual and textual embedders feeding into a modality interaction module. The visual embedder processes image inputs, while the textual embedder processes text inputs, and their outputs are combined in the modality interaction layer for cross-modal understanding."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2301.12597.pdf",
+    "images": [
+      {
+        "path": "fig-vqa_p1.png",
+        "caption": "Illustration of BLIP-2's vision-to-language generative process. The input image is processed by a frozen image encoder to extract visual features, which are then queried by the Q-Former using learnable query embeddings. The output of the Q-Former is passed through a fully connected layer and subsequently fed into a frozen large language model (LLM). The LLM generates a text response to the input question, such as identifying that the cat in the image is wearing sunglasses."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2301.12597.pdf",
+    "images": [
+      {
+        "path": "fig1-minimal_p1.png",
+        "caption": "Overview of the BLIP-2 framework, which employs a lightweight Querying Transformer (Q-Former) to bridge the modality gap between frozen pre-trained image encoders and large language models (LLMs). The framework consists of two stages: vision-and-language representation learning, where the Q-Former extracts visual features relevant to text, and zero-shot vision-to-language generation, enabling tasks such as image captioning and visual question answering. The frozen components ensure computational efficiency while maintaining high performance."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2301.12597.pdf",
+    "images": [
+      {
+        "path": "fig2-v3_p1.png",
+        "caption": "(a) The architecture of Q-Former and its role in BLIP-2's first-stage vision-language representation learning. An input image is processed by a frozen image encoder, which outputs visual features. These features interact with a set of learnable query embeddings through cross-attention layers (inserted every other transformer block) and self-attention layers within the Q-Former. The Q-Former outputs query representations optimized for three objectives: image-text matching, image-text contrastive learning, and image-grounded text generation. Attention masking is applied to control the interaction between query embeddings and text tokens, depending on the specific objective. (b) The self-attention masking strategies for the three objectives. For image-text matching, a bi-directional self-attention mask is used, allowing full interaction between query and text tokens. For image-text contrastive learning, a uni-modal self-attention mask is applied, restricting interaction within the same modality. For image-grounded text generation, a multi-modal causal self-attention mask is employed, enabling sequential interaction between query and text tokens. \\( Q \\) and \\( T \\) denote query and text token positions, respectively."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2301.12597.pdf",
+    "images": [
+      {
+        "path": "fig3-v3_p1.png",
+        "caption": "Illustration of BLIP-2's bootstrapping process for vision-to-language generative learning using frozen large language models (LLMs). The top panel demonstrates integration with a decoder-based LLM (e.g., OPT), where learned queries from the Q-Former extract visual features from a frozen image encoder, enabling the LLM to generate descriptive text (e.g., \"a cat wearing sunglasses\"). The bottom panel shows integration with an encoder-decoder-based LLM (e.g., FlanT5), where the Q-Former facilitates prefix and suffix text generation based on visual input (e.g., prefix: \"a cat,\" suffix: \"wearing sunglasses\"). Both configurations leverage frozen components for efficient and effective multimodal alignment."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2301.12597.pdf",
+    "images": [
+      {
+        "path": "stage2.png",
+        "caption": "Illustration of BLIP-2's image captioning and prefix image captioning processes. A frozen image encoder extracts visual features from the input image, which are processed by the GemFormer module to generate embeddings. These embeddings are passed to a frozen large language model (LLM) decoder for image captioning or to an LLM encoder-decoder for prefix image captioning. The outputs include captions such as \"a cat wearing sunglasses\" or segmented phrases like \"a cat\" and \"wearing sunglasses,\" showcasing the model's ability to generate descriptive text from visual inputs."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2304.02643.pdf",
+    "images": [
+      {
+        "path": "model_diagram_p1.png",
+        "caption": "Illustration of the Segment Anything Model (SAM) architecture. The model processes an input image through an image encoder to generate an image embedding. Prompts, such as points, boxes, or text, are encoded by a prompt encoder and combined with the image embedding. A lightweight mask decoder then predicts multiple valid segmentation masks, each with an associated score, enabling SAM to handle ambiguity and produce diverse outputs."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2304.02643.pdf",
+    "images": [
+      {
+        "path": "model_diagram_zoomin_p1.png",
+        "caption": "The architecture of the mask decoder in the Segment Anything Model (SAM) is illustrated. It processes image embeddings (\\(256 \\times 64 \\times 64\\)) and combines them with prompt tokens (\\(N_{\\text{tokens}} \\times 256\\)) through multiple attention mechanisms, including image-to-token, token-to-image, and self-attention. The decoder employs two convolutional transformations and outputs segmentation masks via a dot product operation. Additionally, IoU scores are predicted using multi-layer perceptrons (MLPs) for each mask. This design enables efficient and flexible mask prediction for various prompts."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1512.03385.pdf",
+    "images": [
+      {
+        "path": "block_p1.png",
+        "caption": "Illustration of a residual learning building block. The input \\( x \\) is passed through two weight layers with ReLU activations, forming the residual function \\( F(x) \\). A shortcut connection performs identity mapping, directly adding \\( x \\) to \\( F(x) \\). The output is \\( F(x) + x \\), which is further processed by a ReLU activation. This structure facilitates optimization by explicitly learning residual mappings."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1512.03385.pdf",
+    "images": [
+      {
+        "path": "block_deeper_p1.png",
+        "caption": "Illustration of two types of residual blocks used in deep residual networks. The left block represents a basic residual block with two \\(3 \\times 3\\) convolutional layers, each followed by a ReLU activation, and a shortcut connection performing identity mapping. The right block depicts a bottleneck residual block with three layers: a \\(1 \\times 1\\) convolution for dimensionality reduction, a \\(3 \\times 3\\) convolution, and another \\(1 \\times 1\\) convolution for dimensionality restoration, each followed by ReLU activation. Both blocks add the shortcut connection output to the transformed input before applying the final ReLU activation."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1608.06993.pdf",
+    "images": [
+      {
+        "path": "denseNet_p1.png",
+        "caption": "A schematic representation of a DenseNet architecture with three dense blocks. Each dense block consists of multiple layers, where each layer receives feature-maps from all preceding layers within the block via dense connections. Transition layers, composed of convolution and pooling operations, are placed between dense blocks to adjust feature-map sizes. The network processes an input image through these components and outputs a prediction, shown here as \"horse."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2304.02643.pdf",
+    "images": [
+      {
+        "path": "teaser_p2.png",
+        "caption": "(a) The promptable segmentation task involves generating a valid segmentation mask for any given prompt, such as points, bounding boxes, masks, or text descriptions, applied to an input image. The model outputs a reasonable mask even when the prompt is ambiguous, as shown with the example of segmenting a cat with black ears. (b) The Segment Anything Model (SAM) architecture consists of three components: an image encoder that processes the input image, a prompt encoder that embeds the segmentation prompt, and a lightweight mask decoder that combines these embeddings to predict the segmentation mask. This design supports flexible prompts and real-time mask computation. (c) The data engine used to create the SA-1B dataset operates in iterative stages: the model assists in annotating data, which is then used to improve the model. The resulting SA-1B dataset includes over 1 billion high-quality segmentation masks derived from 11 million licensed, privacy-respecting images, enabling robust and generalizable model training."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1801.04381.pdf",
+    "images": [
+      {
+        "path": "mobilenet_v1_block_p1.png",
+        "caption": "Illustration of a depthwise separable convolution block used in MobileNetV2. The block consists of a depthwise convolution (\\(3 \\times 3\\)) with stride \\(s\\) and ReLU6 activation, followed by a pointwise (\\(1 \\times 1\\)) convolution with ReLU6 activation. This structure reduces computational cost while maintaining representational power."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1801.04381.pdf",
+    "images": [
+      {
+        "path": "mobilenet_v2_block_p1.png",
+        "caption": "Illustration of the inverted residual block with linear bottleneck for two configurations: stride \\(=1\\) (left) and stride \\(=2\\) (right). Each block begins with a \\(1 \\times 1\\) convolution with ReLU6 activation, followed by a \\(3 \\times 3\\) depthwise convolution (Dwise) with ReLU6. The final layer is a \\(1 \\times 1\\) linear convolution. For stride \\(=1\\), a shortcut connection adds the input to the output, while for stride \\(=2\\), no shortcut is present. This design emphasizes efficient feature transformation and dimensionality reduction."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1801.04381.pdf",
+    "images": [
+      {
+        "path": "shufflenet_block.png",
+        "caption": "Illustration of two convolutional block designs incorporating group convolutions (GConv), depthwise convolutions (DWConv), and channel shuffling. (b) depicts a residual block with a skip connection where the input is added back to the output after processing through the layers. (c) shows a block with stride 2, where the input is downsampled using a \\(3 \\times 3\\) average pooling layer and concatenated with the processed output instead of addition. Both designs utilize batch normalization (BN) and ReLU activation."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1707.01083.pdf",
+    "images": [
+      {
+        "path": "unit_p1.png",
+        "caption": "Illustration of network units. (a) Bottleneck unit with depthwise convolution (DWConv), batch normalization (BN), and ReLU activation. (b) ShuffleNet unit incorporating pointwise group convolution (GConv), channel shuffle, DWConv, and BN, designed for efficient computation. (c) ShuffleNet unit with stride \\(= 2\\), featuring 3×3 average pooling (AVG Pool) in the shortcut path and channel concatenation (Concat) to increase channel dimensions with minimal computational cost."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1602.07360.pdf",
+    "images": [
+      {
+        "path": "architecture1_p1.png",
+        "caption": "Illustration of the SqueezeNet macroarchitecture. The network begins with a standalone convolutional layer (\\(\\text{conv1}\\)) with 96 filters, followed by 8 Fire modules (\\(\\text{fire2}\\)–\\(\\text{fire9}\\)) with increasing numbers of filters (128 to 512). Max-pooling is applied after \\(\\text{conv1}\\), \\(\\text{fire4}\\), and \\(\\text{fire8}\\). The final convolutional layer (\\(\\text{conv10}\\)) outputs 1000 channels, followed by global average pooling and a softmax layer for classification. The example input image is classified as \"labrador retriever dog."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1602.07360.pdf",
+    "images": [
+      {
+        "path": "architecture2_p1.png",
+        "caption": "The macroarchitectural layout of the SqueezeNet CNN is depicted, starting with a standalone convolutional layer (\\(\\text{conv1}\\)) with 96 filters, followed by eight Fire modules (\\(\\text{fire2}\\)–\\(\\text{fire9}\\)) with progressively increasing filter counts (128 to 512). Max-pooling layers are interspersed after \\(\\text{conv1}\\), \\(\\text{fire4}\\), and \\(\\text{fire8}\\). The network concludes with a final convolutional layer (\\(\\text{conv10}\\)) with 1000 filters, a global average pooling layer, and a softmax layer for classification. Simple bypass connections are included around \\(\\text{fire3}\\), \\(\\text{fire5}\\), \\(\\text{fire7}\\), and \\(\\text{fire9}\\)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1602.07360.pdf",
+    "images": [
+      {
+        "path": "architecture3_p1.png",
+        "caption": "Diagram of the SqueezeNet macroarchitecture, consisting of an initial convolutional layer (conv1), followed by eight Fire modules (fire2–fire9), and a final convolutional layer (conv10). The architecture incorporates bypass connections, with simple bypasses around fire3, fire5, fire7, and fire9, and complex bypasses where the number of channels differs. Max-pooling layers are applied after conv1, fire4, and fire8, and the network concludes with global average pooling and a softmax layer for classification. The number of filters in each layer is indicated."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2105.01601.pdf",
+    "images": [
+      {
+        "path": "Mixer_p1.png",
+        "caption": "MLP-Mixer architecture overview. The model processes input images by dividing them into non-overlapping patches, which are linearly projected into a \"patches × channels\" table. Mixer layers consist of token-mixing MLPs (operating across patches) and channel-mixing MLPs (operating within each patch), with skip-connections and Layer Normalization applied. Each MLP block comprises two fully-connected layers with a GELU nonlinearity. The output of multiple Mixer layers undergoes global average pooling, followed by a fully-connected classifier head to produce the final class prediction."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1711.06897.pdf",
+    "images": [
+      {
+        "path": "transfer-connection_p1.png",
+        "caption": "Illustration of the Transfer Connection Block (TCB) used in ReﬁneDet. The TCB processes feature maps through a series of convolutional layers (\\(3 \\times 3\\)-\\(s1\\), 256 channels) with ReLU activations. A deconvolution layer (\\(4 \\times 4\\)-\\(s2\\), 256 channels) is applied to upsample features, which are then combined with the input via element-wise summation (Eltw sum). The resulting features are further refined through additional convolutional and ReLU layers, enabling effective feature transfer from the Anchor Refinement Module to the Object Detection Module."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1911.06667.pdf",
+    "images": [
+      {
+        "path": "architecture_p2.png",
+        "caption": "Overview of the CenterMask architecture. The backbone with a feature pyramid network (FPN) extracts multi-scale features (P3 to P7), which are passed to the FCOS box head for classification, centerness prediction, and box regression. Simultaneously, the spatial attention-guided mask (SAG-Mask) branch refines the features within detected regions of interest (RoIs) using a spatial attention module (SAM). The SAM incorporates concatenation (\\( \\bigcirc \\)), sigmoid activation (\\( \\sim \\)), and element-wise multiplication (\\( \\times \\)) to enhance meaningful features and suppress irrelevant ones. The output includes both bounding boxes and segmentation masks for detected objects."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1804.03999.pdf",
+    "images": [
+      {
+        "path": "figure3_p1.png",
+        "caption": "Schematic representation of the proposed additive attention gate (AG). The input feature map \\( x^l \\) and gating signal \\( g \\) are processed through linear transformations (\\( W_x \\) and \\( W_g \\)) and combined via element-wise addition. The combined features are passed through a ReLU activation (\\( \\sigma_1 \\)) and a \\( 1 \\times 1 \\times 1 \\) convolution (\\( \\psi \\)), followed by a sigmoid activation (\\( \\sigma_2 \\)) to compute attention coefficients (\\( \\alpha \\)). These coefficients modulate the input feature map \\( x^l \\) through element-wise multiplication in the resampler, producing the refined output \\( \\hat{x}^l \\). Dimensions of intermediate tensors are indicated for clarity."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1606.02147.pdf",
+    "images": [
+      {
+        "path": "bottleneck_p1.png",
+        "caption": "Diagram of the ENet bottleneck module. The main branch consists of three convolutional layers: a \\(1 \\times 1\\) projection to reduce dimensionality, a main convolutional layer (\\(\\text{conv}\\)) that can be regular, dilated, or deconvolutional, and a \\(1 \\times 1\\) expansion. Each convolution is followed by a Parametric ReLU (PReLU) activation. The side branch applies max pooling and padding, and the outputs of both branches are merged via element-wise addition, followed by a PReLU activation. A regularizer is optionally applied to the main branch."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1606.02147.pdf",
+    "images": [
+      {
+        "path": "initial_p1.png",
+        "caption": "Diagram of the ENet initial block. The input is processed through two parallel paths: a convolutional layer with \\(3 \\times 3\\) filters and stride 2, and a max pooling operation with non-overlapping \\(2 \\times 2\\) windows. The outputs of these operations are concatenated to produce 16 feature maps. This structure is designed to efficiently downsample the input while preserving spatial information."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2105.05537.pdf",
+    "images": [
+      {
+        "path": "Swin-unet.png",
+        "caption": "The architecture of Swin-Unet, a U-shaped pure Transformer model for medical image segmentation, is illustrated. The encoder, bottleneck, and decoder are constructed using Swin Transformer blocks. The encoder processes input image patches through linear embedding, Swin Transformer blocks, and patch merging, progressively reducing spatial resolution. The bottleneck consists of additional Swin Transformer blocks for feature extraction at the lowest resolution. The decoder restores spatial resolution using patch expanding layers and symmetric Swin Transformer blocks, with skip connections facilitating local-global feature integration. The final output is a segmented image with dimensions \\(W \\times H \\times \\text{Class}\\)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2105.05537.pdf",
+    "images": [
+      {
+        "path": "swin_block.png",
+        "caption": "Diagram of the Swin Transformer block, illustrating two consecutive layers. Each layer consists of Layer Normalization (LN), a Multi-Head Self-Attention mechanism (W-MSA or SW-MSA), and a Multilayer Perceptron (MLP). Residual connections are applied after the W-MSA/SW-MSA and MLP modules, with inputs \\( z^{l-1} \\) and \\( z^l \\) producing outputs \\( z^l \\) and \\( z^{l+1} \\), respectively. The W-MSA (Window-based Multi-Head Self-Attention) and SW-MSA (Shifted Window Multi-Head Self-Attention) alternate between layers to enable local-global feature interaction."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1803.08669.pdf",
+    "images": [
+      {
+        "path": "Fig1Architecture_p1.png",
+        "caption": "Overview of the PSMNet architecture for stereo matching. The network processes left and right input images through CNNs with shared weights, followed by a Spatial Pyramid Pooling (SPP) module to aggregate multiscale context information. The extracted features are concatenated into a cost volume, which is regularized by a 3D CNN comprising basic and stacked hourglass modules. The final disparity map is obtained through upsampling and regression. The SPP module pools features at multiple scales (64×64, 32×32, 16×16, 8×8) and concatenates them after upsampling, enhancing global context utilization."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1812.04948.pdf",
+    "images": [
+      {
+        "path": "network_p1.png",
+        "caption": "Comparison of generator architectures. Left: Traditional generator architecture, where the latent code \\( z \\in \\mathcal{Z} \\) is directly fed into the input layer and processed through convolutional layers with PixelNorm. Right: Style-based generator architecture, where \\( z \\) is first mapped to an intermediate latent space \\( w \\in \\mathcal{W} \\) via a mapping network \\( f \\). The synthesis network \\( g \\) starts from a learned constant and incorporates styles (from \\( w \\)) via AdaIN at each layer, with additional stochastic variation introduced through per-layer noise inputs."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2006.07733.pdf",
+    "images": [
+      {
+        "path": "archi_p1.png",
+        "caption": "Diagram of BYOL's architecture. The online network (top, blue) and target network (bottom, red) process two augmented views (\\(t(x)\\) and \\(t'(x)\\)) of the same input image \\(x\\). Each network consists of an encoder (\\(f_\\theta\\) and \\(f_\\xi\\)), a projector (\\(g_\\theta\\) and \\(g_\\xi\\)), and, for the online network, a predictor (\\(q_\\theta\\)). The online network predicts the target network's representation (\\(q_\\theta(z_\\theta)\\) vs. \\(\\text{sg}(z'_\\xi)\\)), where \\(\\text{sg}\\) indicates stop-gradient. The loss is computed between these outputs, and the target network's parameters (\\(\\xi\\)) are updated as an exponential moving average of the online network's parameters (\\(\\theta\\))."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2006.07733.pdf",
+    "images": [
+      {
+        "path": "BYOL_sketch_p1.png",
+        "caption": "Overview of BYOL's architecture, illustrating the interaction between the online and target networks. The online network, parameterized by \\(\\theta\\), processes an augmented view of an image through a ResNet encoder, a multi-layer perceptron (MLP) projector, and an MLP predictor to produce \\(q_\\theta(z_\\theta)\\). The target network, parameterized by \\(\\xi\\) (an exponential moving average of \\(\\theta\\)), processes another augmented view of the same image through a similar pipeline, excluding the predictor, to produce \\(z'_\\xi\\). BYOL minimizes a cosine similarity loss between \\(q_\\theta(z_\\theta)\\) and \\(z'_\\xi\\), with a stop-gradient applied to the target network outputs."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2011.10566.pdf",
+    "images": [
+      {
+        "path": "teaser_p1.png",
+        "caption": "The SimSiam architecture processes two augmented views (\\(x_1\\) and \\(x_2\\)) of an image \\(x\\) using a shared encoder network \\(f\\), which consists of a backbone and a projection MLP. A prediction MLP \\(h\\) is applied to one branch, while a stop-gradient operation is applied to the other branch. The model maximizes the similarity between the outputs of the two branches without using negative pairs or a momentum encoder."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2011.10566.pdf",
+    "images": [
+      {
+        "path": "methodology_p1.png",
+        "caption": "Comparison of architectures for SimCLR, BYOL, SwAV, and SimSiam. All methods utilize Siamese networks with shared encoders to process two augmented views of an image. SimCLR contrasts similarity and dissimilarity using gradients from both views. BYOL employs a predictor and a momentum encoder with moving average updates. SwAV incorporates Sinkhorn-Knopp clustering to assign and predict cluster assignments. SimSiam uses a predictor and stop-gradient operation, avoiding both negative pairs and momentum encoders, while directly maximizing similarity between views."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2006.09882.pdf",
+    "images": [
+      {
+        "path": "oto_simple_p1.png",
+        "caption": "Illustration of the SwAV framework. An input image \\(X\\) is augmented into two views \\(X_1\\) and \\(X_2\\) using transformations \\(t \\sim \\mathcal{T}\\). These views are processed by a shared encoder \\(f_\\theta\\) to produce feature representations \\(Z_1\\) and \\(Z_2\\), which are then assigned to prototypes \\(C\\) to generate codes \\(Q_1\\) and \\(Q_2\\). The method enforces consistency by predicting the code \\(Q_2\\) of one view from the features \\(Z_1\\) of the other view, and vice versa, using a swapped prediction mechanism."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2006.09882.pdf",
+    "images": [
+      {
+        "path": "oto_p1.png",
+        "caption": "Diagram of the SwAV training framework. An input image \\(X\\) is transformed into two augmented views \\(X_1\\) and \\(X_2\\) using random transformations \\(t \\sim \\mathcal{T}\\). These views are encoded into feature representations \\(Z_1\\) and \\(Z_2\\) via a shared encoder \\(f_\\theta\\), followed by projection into \\(S_1\\) and \\(S_2\\). Cluster assignments (codes) \\(C\\) are computed from \\(S_1\\) and \\(S_2\\) using a clustering step (Assign.). The model enforces consistency by predicting the cluster assignment \\(Q_1\\) of \\(X_1\\) from \\(S_2\\) and vice versa, minimizing the cross-entropy loss \\(Q_2 \\log S_1\\) and \\(Q_1 \\log S_2\\)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2006.09882.pdf",
+    "images": [
+      {
+        "path": "simclr_simple_p1.png",
+        "caption": "Illustration of contrastive instance learning. An input image \\( X \\) is transformed into two augmented views \\( X_1 \\) and \\( X_2 \\) using transformations \\( t \\sim \\mathcal{T} \\). These views are passed through the same encoder \\( f_\\theta \\), producing feature representations \\( Z_1 \\) and \\( Z_2 \\). The features are then directly compared to enforce similarity between the representations of the two views."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2006.09882.pdf",
+    "images": [
+      {
+        "path": "simclr_p1.png",
+        "caption": "Diagram illustrating the SwAV training framework. An input image \\(x\\) undergoes multiple augmentations \\(t \\sim \\mathcal{T}\\), producing views \\(x_1\\) and \\(x_2\\). These views are processed by the shared encoder \\(f_\\theta\\) to generate feature representations \\(z_1\\) and \\(z_2\\). Instead of directly comparing features, SwAV enforces consistency by predicting the cluster assignment \\(z_1 \\log z_2\\) of one view from the representation of the other, and vice versa, using a \"swapped\" prediction mechanism. This approach avoids explicit pairwise feature comparisons, improving computational efficiency."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2103.03230.pdf",
+    "images": [
+      {
+        "path": "fig_IB_p1.png",
+        "caption": "Diagram illustrating the application of the information bottleneck principle to self-supervised learning (SSL). The goal is to learn a representation \\( Z_\\theta \\) that maximizes the mutual information \\( I(Z_\\theta, X) \\) with the input images \\( X \\), while minimizing the mutual information \\( I(Z_\\theta, Y) \\) with the distorted images \\( Y \\), generated through augmentations \\( T \\sim \\mathcal{T} \\). The function \\( f_\\theta \\) maps \\( Y \\) to \\( Z_\\theta \\), balancing informativeness and invariance in the learned representations."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2103.03230.pdf",
+    "images": [
+      {
+        "path": "fig_method_rev.png",
+        "caption": "Diagram of the BARLOW TWINS framework. A batch of images \\( X \\) is transformed into two distorted views \\( Y^A \\) and \\( Y^B \\) using augmentations \\( T \\sim \\mathcal{T} \\). These views are passed through a shared network \\( f_\\theta \\) to produce representations \\( Z^A \\) and \\( Z^B \\). The empirical cross-correlation matrix \\( \\mathbf{C} \\) is computed between the representations, and the loss \\( \\mathcal{L}_{BT} \\) minimizes the difference between \\( \\mathbf{C} \\) and the target cross-correlation \\( \\mathbf{I} \\), which is an identity matrix, to enforce decorrelation and invariance. Backpropagation updates the network parameters."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2207.02696.pdf",
+    "images": [
+      {
+        "path": "planned_rep_.png",
+        "caption": "Illustration of different network architectures incorporating re-parameterization strategies. (a) PlainNet uses standard convolutional layers. (b) RepPlainNet replaces standard convolutions with re-parameterized convolutional layers (RepConv), maintaining a plain structure. (c) ResNet introduces residual connections, while (d) RepResNet applies re-parameterization to ResNet but disrupts gradient flow, indicated by the red cross. (e–h) Variants of RepResNet (P1–P4) explore different configurations of RepConv and standard convolution layers, with P1, P3, and P4 preserving effective gradient flow (green checkmarks) and P2 failing to do so (red cross)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1812.05784.pdf",
+    "images": [
+      {
+        "path": "method_p1.png",
+        "caption": "Overview of the PointPillars network architecture for 3D object detection. The pipeline begins with a raw point cloud, which is converted into stacked pillar tensors and pillar index tensors by the Pillar Feature Network. Learned features are then scattered into a 2D pseudo-image for processing by a 2D convolutional backbone. The backbone generates multi-scale feature maps, which are concatenated and passed to the SSD Detection Head to produce final predictions of 3D bounding boxes for cars, pedestrians, and cyclists."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1711.08488.pdf",
+    "images": [
+      {
+        "path": "pipeline_p3.png",
+        "caption": "Overview of the Frustum PointNet pipeline for 3D object detection. The process begins with a 2D region proposal generated by a CNN from an RGB image, which is then extruded into a 3D frustum using depth information. A 3D instance segmentation PointNet processes the point cloud within the frustum to segment object points. The segmented points are refined by a T-Net to estimate the center residual, followed by an amodal 3D box estimation PointNet that predicts the final 3D bounding box parameters. Key modules include frustum proposal, 3D instance segmentation, and amodal 3D box estimation."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25752.pdf",
+    "images": [
+      {
+        "path": "fig_schematic_p1.png",
+        "caption": "Schematic representation of the solution process for solving PDEs in complex domains. The function ansatz \\( u(x) = \\sum_{i,j} c_{ij} \\Phi_{ij}(x) \\) is initialized with coefficients \\( c_{ij} \\), which are iteratively optimized using an optimizer (e.g., ADAM or Levenberg-Marquardt) to minimize a loss function. The loss function incorporates contributions from PDE residuals, boundary residuals, and data loss. The geometry and physical equation \\( \\nabla^2 u = 0 \\) in \\( \\Omega \\) with boundary condition \\( u|_{\\partial \\Omega} = g \\) define the problem, with collocation points used to evaluate residuals. The process outputs optimized coefficients \\( c_{ij} \\)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25726.pdf",
+    "images": [
+      {
+        "path": "framework.png",
+        "caption": "Overview of the TOOLATHLON evaluation framework. Task instructions are processed by language agents, which generate tool calls to interact with Model Context Protocol (MCP) and local tools. These tools execute operations within realistic initial states derived from real-world software environments, such as Google Calendar, Kubernetes, and Notion. Tool outputs are returned to the language agents for further processing, and the entire workflow is evaluated using a state-based evaluation mechanism to ensure task completion accuracy."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25718.pdf",
+    "images": [
+      {
+        "path": "pipeline_1.png",
+        "caption": "The diagram illustrates the three-stage pipeline of the map-ras retrieval-augmented search system. Stage 1 (Initial setup) involves preprocessing an image corpus to generate batch embeddings using ColPali, which are stored in a persistent embeddings corpus and deployed via a Flask API. Stage 2 (Query runtime) processes user queries through ColPali to compute query embeddings, which are compared against the corpus to produce ranked results and qualitative analysis using an LLM. Stage 3 (Corpus expansion) allows optional integration of new sources (e.g., IIIF, PDFs, local files) by processing images and generating embeddings with ColPali, which are added to the corpus."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25714.pdf",
+    "images": [
+      {
+        "path": "block-diagram_p1.png",
+        "caption": "Block diagram illustrating the processing pipeline for generating the four primary features in Binaspect: (1) the Interaural Level Ratio (ILR) Spectrogram, (2) the Interaural Time Difference (ITD) Spectrogram, (3) the ILR Histogram, and (4) the ITD Histogram. The left and right channel short-time Fourier transforms (STFT) are converted to polar coordinates (cart2pol), with magnitude and phase components used to estimate ILR and ITD values. These spectrograms are subsequently aggregated into histograms by counting occurrences within bounded ranges (\\(-1\\) to \\(+1\\) for ILR, \\(-1\\) ms to \\(+1\\) ms for ITD)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25713.pdf",
+    "images": [
+      {
+        "path": "Model.png",
+        "caption": "The modified model structure for collaborative tasks is shown. The red block highlights the FiLM layers integrated into the vision encoders to enhance context-awareness. The orange block represents the modified action chunking projector, which processes action sequences, while the blue block denotes the action post-processing module for refining outputs. These modifications collectively improve the model's ability to interpret human cues and generate responsive robot behavior."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25705.pdf",
+    "images": [
+      {
+        "path": "SystemArchitecture_figure1.png",
+        "caption": "Illustration of the queuing mechanism within a sub-metaverse system. User Equipment (UE) and sensors maintain dedicated communication queues to manage data transmission to the Base Station (BS). The BS forwards the data to the Mobile Edge Computing (MEC) server, where computation queues handle processing tasks for both UE requests and sensor updates. The system operates on a First-In-First-Out (FIFO) principle, ensuring orderly data flow and preventing packet loss during high traffic or network congestion scenarios."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25701.pdf",
+    "images": [
+      {
+        "path": "xai_framework_revised.png",
+        "caption": "Overview of the comparative explainable AI framework for evaluating classical machine learning (ML) and large language models (LLMs) on a financial risk prediction task. The dataset is processed through two pipelines: a classical ML pipeline using LightGBM and an LLM pipeline employing zero-shot natural language processing. Outputs from both pipelines undergo performance comparison and explainability analysis, including SHAP feature importance evaluations for both models and self-explanations generated by the LLM. This framework highlights differences in predictive performance and interpretability between the two approaches."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25687.pdf",
+    "images": [
+      {
+        "path": "pipeline.png",
+        "caption": "A schematic representation of a face authentication system with ENROLL and AUTH functions. The ENROLL process involves preprocessing the input image, extracting features using the model \\( \\mathcal{M} \\), applying a protection scheme \\( \\mathcal{M}_{\\text{prot}} \\), and storing the protected embeddings in a database. The AUTH process follows a similar pipeline, where the authentication image is processed, and the resulting protected embedding is verified against the stored database to output a \"Yes\" or \"No\" decision. The system highlights the integration of post-processing protection mechanisms to secure embedding vectors."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2510.25665.pdf",
+    "images": [
+      {
+        "path": "diagram5.png",
+        "caption": "Overview of the GreenAFL workflow, illustrating the key steps in the energy-aware fuzzing process. (A) Initial calibration (dry-run) is performed on input seeds. (B) Bitmap scores are updated by computing and comparing seed scores. (C) Seeds are marked as favored based on their energy efficiency and coverage potential. (D) Performance scores (\\(\\text{perf\\_score}\\)) are calculated to guide mutation. (E) Mutations are applied to generate new inputs, which are then reintroduced into the workflow. The process iteratively optimizes for high-coverage, low-energy inputs."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "2412.08761.pdf",
+    "images": [
+      {
+        "path": "Fig_01.png",
+        "caption": "Block diagram of the optimization theory-based approach. The system parameters \\(x\\) are preprocessed through input set construction to extract relevant features \\(f\\). These features are processed by an iterative algorithm comprising model-based computation and mathematical steps to determine a subset of decision variables \\(y_1\\). The remaining decision variables \\(y_2\\) are derived using output set mapping, which applies optimality conditions to establish mathematical relationships between the variables. Together, \\(y_1\\) and \\(y_2\\) form the optimal solution."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1709.02371.pdf",
+    "images": [
+      {
+        "path": "figure3.png",
+        "caption": "Comparison of the traditional coarse-to-fine optical flow approach (left) and PWC-Net (right) at one pyramid level. The traditional method refines the flow using image pyramids, warping, energy minimization, and post-processing. In contrast, PWC-Net employs feature pyramids, warps features of the second image using the upsampled flow, constructs a cost volume, and refines the flow using a CNN-based optical flow estimator and a context network. Both methods output a refined optical flow, but PWC-Net leverages learnable features for improved performance."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1704.03155.pdf",
+    "images": [
+      {
+        "path": "pipeline_p1.png",
+        "caption": "Comparison of scene text detection pipelines from recent works. (a) The pipeline by Jaderberg et al. focuses on horizontal word detection and recognition, involving proposal extraction, bounding box regression, and recognition, followed by thresholding and merging to produce horizontal word boxes. (b) Zhang et al.'s multi-orient text detection pipeline includes text-block and character FCNs, text-line candidate generation, and rule-based filtering to generate multi-orient word boxes. (c) Yao et al.'s pipeline employs a multi-channel FCN to generate score maps and linking orientations, followed by Delaunay triangulation, edge-weight generation, and text-line generation, resulting in multi-orient word boxes. (d) Tian et al.'s Connectionist Text Proposal Network (CTPN) pipeline generates fine-scale text proposals, forms text lines, and outputs horizontal text-line/word boxes. (e) The proposed pipeline simplifies the process with only two stages: a multi-channel FCN directly producing text-line/word score maps with rotated boxes or quadrangles, followed by thresholding and Non-Maximum Suppression (NMS) to generate multi-orient text-line/word boxes. This streamlined approach eliminates most intermediate steps, enhancing efficiency and accuracy."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1704.03155.pdf",
+    "images": [
+      {
+        "path": "structure_p1.png",
+        "caption": "Architecture of the proposed fully convolutional network (FCN) for text detection. The network consists of three main components: the feature extractor stem (PVANet), the feature-merging branch, and the output layer. The stem extracts multi-scale features (\\(f_1\\) to \\(f_4\\)) through four convolutional stages. The feature-merging branch gradually combines features (\\(h_1\\) to \\(h_4\\)) using concatenation and upsampling operations. The output layer generates a score map, rotated box (RBOX) geometry, and quadrangle (QUAD) geometry, including text boxes, rotation angles, and quadrangle coordinates. This design balances computational efficiency with the ability to detect text regions of varying sizes."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1904.01941.pdf",
+    "images": [
+      {
+        "path": "architecture_refiner_p1.png",
+        "caption": "Diagram of the CRAFT framework with the LinkRefiner module. The CRAFT network predicts the region score and affinity score maps, each with dimensions \\((h/2 \\times w/2 \\times 1)\\), and outputs feature maps from the Stage4 Block. The LinkRefiner processes these outputs through convolutional layers and Atrous Spatial Pyramid Pooling (ASPP) with dilation rates of 6, 12, 18, and 24. The refined link score map \\((h/2 \\times w/2 \\times 1)\\) is computed via element-wise summation of ASPP outputs."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1904.01941.pdf",
+    "images": [
+      {
+        "path": "architecture_p3.png",
+        "caption": "Schematic representation of the proposed network architecture based on VGG-16 with batch normalization. The model includes six convolutional stages, with progressively smaller spatial resolutions and higher channel dimensions. Skip connections and upsampling layers are used in the decoding part, similar to U-Net, to aggregate low-level and high-level features. The final output consists of two score maps: the region score and the affinity score, each with dimensions \\((h/2 \\times w/2 \\times 1)\\), which are used to localize individual characters and link them into text instances. The detailed structure of the UpConv Block is shown on the right."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1904.01941.pdf",
+    "images": [
+      {
+        "path": "char_split_p1.png",
+        "caption": "Visualization of the transition from word-level to character-level annotation using the proposed CRAFT framework. The process begins with cropping word boxes, followed by generating region score heatmaps to localize character centers. Watershed labeling is then applied to segment individual characters, and the results are unwarped to produce character-level bounding boxes. This approach enables precise character localization within text instances."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1904.01941.pdf",
+    "images": [
+      {
+        "path": "train_p1.png",
+        "caption": "Illustration of the training pipeline for character-level text detection in CRAFT. Synthetic images with character-level annotations are used to generate ground truth (GT) labels for training, while real images are processed to generate pseudo-GT labels using a learned interim model. The network predicts heatmaps for character regions and confidence maps, which are refined to split characters and generate pseudo-GT for real images. Loss functions are applied separately for real and synthetic images to optimize the model. The process ensures effective training despite the lack of character-level annotations in real datasets."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1904.01941.pdf",
+    "images": [
+      {
+        "path": "gt_generation_p1.png",
+        "caption": "Illustration of the ground truth generation process for character-level detection in the proposed framework. The left panel shows the generation of affinity boxes by connecting adjacent character boxes using centers of character boxes and triangles. The middle panel demonstrates the character and affinity boxes overlaid on the input image, which are used to generate ground truth labels. The right panel displays the region score ground truth (Region Score GT) and affinity score ground truth (Affinity Score GT) represented as transformed 2D Gaussian heatmaps, obtained through perspective transformation of isotropic Gaussian maps."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1901.07518.pdf",
+    "images": [
+      {
+        "path": "framework_a_p1.png",
+        "caption": "Illustration of the Cascade Mask R-CNN architecture. The framework consists of a Region Proposal Network (RPN) and three sequential stages, each containing a bounding box regression branch (\\(B1, B2, B3\\)) and a mask prediction branch (\\(M1, M2, M3\\)). At each stage, features are pooled and refined progressively, with the output of one stage serving as input to the next. This design enables multi-stage refinement of both bounding box and mask predictions."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1901.07518.pdf",
+    "images": [
+      {
+        "path": "framework_b_p1.png",
+        "caption": "Illustration of the Cascade Mask R-CNN architecture. The framework consists of three stages, each with a bounding box regression branch (\\(B_1, B_2, B_3\\)) and a mask prediction branch (\\(M_1, M_2, M_3\\)). Features (\\(F\\)) extracted by the backbone network are processed through a Region Proposal Network (RPN) and pooled (\\(\\text{pool}\\)) at each stage to refine both bounding box and mask predictions progressively. The architecture performs cascaded refinement, with outputs from earlier stages feeding into subsequent stages for improved accuracy."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1811.11168.pdf",
+    "images": [
+      {
+        "path": "fig3_p1.png",
+        "caption": "Network architecture for training Deformable Faster R-CNN with R-CNN feature mimicking. The left branch processes region proposals generated by the RPN using (modulated) deformable convolutions and RoI pooling, followed by two 1024-dimensional fully connected layers for classification and bounding-box regression. The right branch processes whole image regions with (modulated) deformable convolutions and RoI pooling, followed by the same fully connected layers. Feature mimicking aligns the features between the two branches to enhance representation learning."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1611.07715.pdf",
+    "images": [
+      {
+        "path": "architecture_p1.png",
+        "caption": "Illustration of video recognition frameworks. (a) The per-frame network processes each video frame independently using the full convolutional pipeline, consisting of the feature extraction sub-network (\\(N_{\\text{feat}}\\)) and the task-specific sub-network (\\(N_{\\text{task}}\\)), to generate recognition results for each frame. (b) The proposed deep feature flow (DFF) network processes only sparse key frames with \\(N_{\\text{feat}}\\), while the feature maps for non-key frames are propagated from the key frame using a flow field (\\(F\\)) and a feature propagation function. The propagated feature maps are then processed by \\(N_{\\text{task}}\\) to produce recognition results for the non-key frames. This approach significantly reduces computational cost by avoiding redundant feature extraction for consecutive frames, leveraging the temporal coherence in video data. The visualized segmentation results demonstrate that the propagated features maintain high semantic fidelity across frames."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1704.08545.pdf",
+    "images": [
+      {
+        "path": "cff_p1.png",
+        "caption": "Diagram of the cascade feature fusion (CFF) unit in ICNet. The unit combines two input feature maps \\(F_1\\) and \\(F_2\\) by first projecting \\(F_2\\) to match the channel dimensions of \\(F_1\\) using a 1×1 convolution followed by batch normalization. Simultaneously, \\(F_1\\) undergoes upsampling and processing through a dilated convolution (3×3, dilation rate 2) with batch normalization. The processed features are summed element-wise, passed through a ReLU activation, and output as the fused feature \\(F_2'\\). A classifier applies a 1×1 convolution to \\(F_1\\) for label prediction, contributing to the softmax loss weighted by \\(\\lambda\\)."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1512.00567.pdf",
+    "images": [
+      {
+        "path": "hybridreduction_p1.png",
+        "caption": "Illustration of a factorized Inception module. The left diagram shows the flow of operations, including 1×1 and 3×3 convolutions with strides, pooling, and concatenation of feature maps. The right diagram represents the same module with dimensions, where a 35×35×320 input is reduced to a 17×17×640 output through convolution and pooling operations, followed by concatenation. This structure demonstrates efficient dimensionality reduction and parallel processing within the module."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1512.00567.pdf",
+    "images": [
+      {
+        "path": "inceptionv1_p1.png",
+        "caption": "The diagram illustrates the structure of an Inception module, showcasing its parallel pathways for feature extraction. It includes convolutional layers with filter sizes \\(5 \\times 5\\), \\(3 \\times 3\\), and \\(1 \\times 1\\), as well as a pooling operation, all originating from a shared base input. Each pathway applies dimensionality reduction via \\(1 \\times 1\\) convolutions before the larger convolutions or pooling. The outputs from all pathways are concatenated into a unified feature map at the \"Filter Concat\" stage, enabling efficient multi-scale feature representation."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1512.00567.pdf",
+    "images": [
+      {
+        "path": "inceptionv2_p1.png",
+        "caption": "Diagram of a modular Inception-style architecture showcasing the factorization of convolutions. The structure includes parallel paths with \\(1 \\times 1\\) and \\(3 \\times 3\\) convolutions, pooling operations, and a final concatenation of filter outputs. This design emphasizes dimensionality reduction and computational efficiency by replacing larger convolutions with smaller, stacked convolutions and leveraging parallel processing. The \"Base\" represents the input to the module, and \"Filter Concat\" combines the outputs from all paths."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1512.00567.pdf",
+    "images": [
+      {
+        "path": "inceptionv3_p1.png",
+        "caption": "Illustration of a modular network structure designed to replace computationally expensive convolutions, such as \\(5 \\times 5\\), with more efficient factorized operations. The diagram shows parallel branches performing \\(1 \\times n\\) and \\(n \\times 1\\) convolutions, pooling, and \\(1 \\times 1\\) convolutions, followed by a concatenation of their outputs. This approach reduces computational cost and parameter count while maintaining representational power."
+      }
+    ]
+  },
+  {
+    "paper_pdf": "1512.00567.pdf",
+    "images": [
+      {
+        "path": "inceptionv4_p1.png",
+        "caption": "Diagram of an Inception module showcasing factorized convolutions and parallel structures. The module includes \\(1 \\times 1\\), \\(1 \\times 3\\), \\(3 \\times 1\\), and \\(3 \\times 3\\) convolutions, as well as pooling operations, all originating from a shared base input. Outputs from these operations are concatenated at the top to form the final feature representation. This design leverages dimensional reduction and parallelism to enhance computational efficiency and representational power."
+      }
+    ]
+  }
+]
